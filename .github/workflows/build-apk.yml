@@ -25,8 +25,9 @@ jobs:
           mkdir www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7 @capacitor/filesystem@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/share@7 @capacitor/filesystem@7 @capacitor/status-bar@7
           npx cap init XNote com.herman.xnote --web-dir=www
+          node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.backgroundColor='#000000';c.plugins=Object.assign(c.plugins||{},{StatusBar:{overlaysWebView:false,backgroundColor:'#000000',style:'DARK'}});require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
           npx cap add android
           npx cap sync android
 
